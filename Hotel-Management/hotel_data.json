@@ -1,0 +1,28 @@
+{
+    "bookings": [
+        {
+            "name": "Bunny",
+            "room_type": "standard",
+            "checkin": "2026-12-27",
+            "guests": 1,
+            "price": 1500
+        },
+        {
+            "name": "Tom",
+            "room_type": "standard",
+            "checkin": "2026-12-27",
+            "guests": 1,
+            "price": 1500
+        }
+    ],
+    "conversations": [
+        {
+            "message": "hi",
+            "reply": "Hello! Welcome to our hotel. How can I help you?"
+        },
+        {
+            "message": "I need to book a room",
+            "reply": "Great! Please use our reservation form to book a room."
+        }
+    ]
+}

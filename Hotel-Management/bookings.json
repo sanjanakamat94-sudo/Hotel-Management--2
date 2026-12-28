@@ -1,0 +1,145 @@
+[
+    {
+        "booking_id": 1,
+        "name": "Bunny",
+        "room_type": "standard",
+        "checkin": "2026-12-27",
+        "checkout": "2026-12-28",
+        "nights": 1,
+        "guests": "1",
+        "price": 1500
+    },
+    {
+        "booking_id": 2,
+        "name": "Bunny",
+        "room_type": "deluxe",
+        "checkin": "2026-12-28",
+        "checkout": "2026-12-29",
+        "nights": 1,
+        "guests": "2",
+        "price": 2500
+    },
+    {
+        "booking_id": 3,
+        "name": "Bunny",
+        "room_type": "deluxe",
+        "checkin": "2026-12-29",
+        "checkout": "2026-12-30",
+        "nights": 1,
+        "guests": "2",
+        "price": 2500
+    },
+    {
+        "booking_id": 4,
+        "name": "Yallappa and Yallamma",
+        "room_type": "deluxe",
+        "checkin": "2026-12-31",
+        "checkout": "2027-01-01",
+        "nights": 1,
+        "guests": "2",
+        "price": 2500
+    },
+    {
+        "booking_id": "2B0F9126",
+        "name": "Bunny",
+        "room_type": "Standard Room",
+        "room_number": "101",
+        "checkin": "2026-12-27",
+        "checkout": "2026-12-28",
+        "nights": 1,
+        "guests": 1,
+        "price": 1500
+    },
+    {
+        "booking_id": "E35FBF0F",
+        "name": "Bunny",
+        "room_type": "Standard Room",
+        "room_number": "102",
+        "checkin": "2026-12-27",
+        "checkout": "2026-12-28",
+        "nights": 1,
+        "guests": 1,
+        "price": 1500
+    },
+    {
+        "booking_id": "650032C8",
+        "name": "Bunny",
+        "room_type": "Standard Room",
+        "room_number": "103",
+        "checkin": "2026-12-27",
+        "checkout": "2026-12-28",
+        "nights": 1,
+        "guests": 1,
+        "price": 1500
+    },
+    {
+        "booking_id": "B5096C89",
+        "name": "Mallappa and masrgadagi mallamma",
+        "room_type": "Suite Room",
+        "room_number": "301",
+        "checkin": "2027-02-14",
+        "checkout": "2027-02-16",
+        "nights": 2,
+        "guests": 1,
+        "price": 9000
+    },
+    {
+        "booking_id": "9477DC65",
+        "name": "Bunny",
+        "room_type": "Deluxe Room",
+        "room_number": "201",
+        "checkin": "2026-12-27",
+        "checkout": "2026-12-28",
+        "nights": 1,
+        "guests": 2,
+        "price": 2500
+    },
+    {
+        "id": "BK-2BBB",
+        "guest_name": "Bunny",
+        "phone": "1234567890",
+        "room_key": "standard",
+        "room_name": "Standard Room",
+        "checkin": "2026-12-27",
+        "checkout": "2026-12-28",
+        "nights": 1,
+        "total_price": 2500,
+        "status": "Cancelled"
+    },
+    {
+        "id": "BK-1408",
+        "guest_name": "Sanjana",
+        "phone": "2345678910",
+        "room_key": "deluxe",
+        "room_name": "Deluxe Room",
+        "checkin": "2026-12-28",
+        "checkout": "2026-12-29",
+        "nights": 1,
+        "total_price": 4000,
+        "status": "Cancelled"
+    },
+    {
+        "id": "BK-BA0A",
+        "guest_name": "Sanjana",
+        "phone": "2345678910",
+        "room_key": "deluxe",
+        "room_name": "Deluxe Room",
+        "checkin": "2026-12-28",
+        "checkout": "2026-12-29",
+        "nights": 1,
+        "total_price": 4000,
+        "status": "Confirmed"
+    },
+    {
+        "id": "BK-9DD2",
+        "guest_name": "Sahana",
+        "phone": "1234562739",
+        "room_key": "deluxe",
+        "room_name": "Deluxe Room",
+        "checkin": "2026-12-29",
+        "checkout": "2026-12-31",
+        "nights": 2,
+        "total_price": 8000,
+        "status": "Confirmed"
+    }
+]

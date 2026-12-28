@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Horizon Hotel | AI Concierge</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { margin: 0; background: #f0f4f8; color: #1e293b; display: flex; justify-content: center; padding: 20px; }
+        .container { width: 100%; max-width: 960px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+        @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+        .card { background: #fff; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); padding: 20px; display: flex; flex-direction: column; }
+        h2 { margin-top: 0; font-size: 1.2rem; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; }
+        .chat-box { height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 10px; background: #f8fafc; border-radius: 8px; margin-bottom: 12px; }
+        .msg { max-width: 80%; padding: 10px 14px; border-radius: 12px; font-size: 0.92rem; white-space: pre-line; line-height: 1.4; }
+        .bot { background: #e2e8f0; color: #0f172a; align-self: flex-start; border-bottom-left-radius: 2px; }
+        .user { background: #2563eb; color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; }
+        .quick-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+        .quick-btns button { background: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 5px 10px; border-radius: 16px; cursor: pointer; font-size: 0.8rem; }
+        .input-row { display: flex; gap: 8px; }
+        input, select { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; }
+        button.primary { background: #2563eb; color: #fff; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        button.primary:hover { background: #1d4ed8; }
+        button.danger { background: #dc2626; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+        button.danger:hover { background: #b91c1c; }
+        .form-group { margin-bottom: 10px; }
+        label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 4px; color: #475569; }
+        .admin-section { margin-top: 16px; padding-top: 12px; border-top: 1px dashed #cbd5e1; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.8rem; margin-top: 10px; }
+        th, td { border: 1px solid #e2e8f0; padding: 6px; text-align: left; }
+        th { background: #f1f5f9; }
+        .status-confirmed { color: #16a34a; font-weight: 600; }
+        .status-cancelled { color: #dc2626; font-weight: 600; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Chatbot & Cancellation Panel -->
+    <div class="card">
+        <h2>🤖 Hotel Concierge Chatbot</h2>
+        <div class="chat-box" id="chatBox">
+            <div class="msg bot">Hello! Welcome to Grand Horizon Hotel. Ask me about rooms, prices, check-in times, or type your Booking ID.</div>
+        </div>
+        <div class="quick-btns">
+            <button type="button" onclick="sendQuick('Show rooms & prices')">Rooms & Prices</button>
+            <button type="button" onclick="sendQuick('Check-in timings')">Check-in Time</button>
+            <button type="button" onclick="sendQuick('What amenities do you offer?')">Amenities</button>
+        </div>
+        <div class="input-row">
+            <input type="text" id="chatInput" placeholder="Ask something..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button type="button" class="primary" onclick="sendMessage()">Send</button>
+        </div>
+
+        <div class="admin-section">
+            <label>Cancel Booking</label>
+            <div class="input-row">
+                <input type="text" id="cancelId" placeholder="Booking ID (e.g. BK-2BBB or 2BBB)" onkeypress="if(event.key==='Enter') cancelBooking()">
+                <button type="button" class="danger" onclick="cancelBooking()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instant Booking & Admin Panel -->
+    <div class="card">
+        <h2>🛎️ Quick Room Booking</h2>
+        <div class="form-group">
+            <label>Guest Name</label>
+            <input type="text" id="guestName" placeholder="Full Name">
+        </div>
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" id="guestPhone" placeholder="Mobile Number">
+        </div>
+        <div class="form-group">
+            <label>Room Type</label>
+            <select id="roomType">
+                {% for key, room in rooms.items() %}
+                <option value="{{ key }}">{{ room.name }} — ₹{{ room.price }}/night</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Check-in Date</label>
+            <input type="date" id="checkinDate">
+        </div>
+        <div class="form-group">
+            <label>Check-out Date</label>
+            <input type="date" id="checkoutDate">
+        </div>
+        <button type="button" class="primary" onclick="bookRoom()">Confirm Booking</button>
+
+        <div class="admin-section">
+            <label>Admin Dashboard</label>
+            <div class="input-row">
+                <input type="password" id="adminPass" placeholder="Admin Password" autocomplete="off" onkeypress="if(event.key==='Enter') loadAdmin()">
+                <button type="button" class="primary" onclick="loadAdmin()">View</button>
+            </div>
+            <div id="adminOutput"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function addMessage(text, sender) {
+        const box = document.getElementById("chatBox");
+        const div = document.createElement("div");
+        div.className = "msg " + sender;
+        div.textContent = text;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function sendQuick(text) {
+        document.getElementById("chatInput").value = text;
+        sendMessage();
+    }
+
+    async function sendMessage() {
+        const input = document.getElementById("chatInput");
+        const text = input.value.trim();
+        if (!text) return;
+        addMessage(text, "user");
+        input.value = "";
+
+        try {
+            const res = await fetch("/api/chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ message: text })
+            });
+            const data = await res.json();
+            addMessage(data.reply, "bot");
+        } catch (err) {
+            addMessage(`⚠️ Error: ${err.message}`, "bot");
+        }
+    }
+
+    async function bookRoom() {
+        const payload = {
+            guest_name: document.getElementById("guestName").value,
+            phone: document.getElementById("guestPhone").value,
+            room_key: document.getElementById("roomType").value,
+            checkin: document.getElementById("checkinDate").value,
+            checkout: document.getElementById("checkoutDate").value
+        };
+
+        try {
+            const res = await fetch("/api/book", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (res.ok) {
+                addMessage(`✅ ${data.message}\nRoom: ${data.booking.room_name} (${data.booking.nights} nights) — Total: ₹${data.booking.total_price}`, "bot");
+                if (document.getElementById("adminPass").value.trim()) loadAdmin();
+            } else {
+                addMessage(`⚠️ ${data.error}`, "bot");
+            }
+        } catch (err) {
+            addMessage(`⚠️ Booking failed: ${err.message}`, "bot");
+        }
+    }
+
+    async function cancelBooking() {
+        const input = document.getElementById("cancelId");
+        let booking_id = input.value.trim().toUpperCase();
+        if (!booking_id) {
+            addMessage("⚠️ Please enter a Booking ID.", "bot");
+            return;
+        }
+        if (!booking_id.startsWith("BK-")) {
+            booking_id = "BK-" + booking_id;
+        }
+
+        try {
+            const res = await fetch("/api/cancel", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ booking_id })
+            });
+            const data = await res.json();
+            addMessage(res.ok ? `🗑️ ${data.message}` : `⚠️ ${data.error}`, "bot");
+
+            if (res.ok) {
+                input.value = "";
+                if (document.getElementById("adminPass").value.trim()) loadAdmin();
+            }
+        } catch (err) {
+            addMessage(`⚠️ Cancel request failed: ${err.message}`, "bot");
+        }
+    }
+
+    async function loadAdmin() {
+        const password = document.getElementById("adminPass").value.trim();
+        const out = document.getElementById("adminOutput");
+
+        if (!password) {
+            out.innerHTML = `<p style="color:#dc2626;font-size:0.85rem;">Enter the admin password.</p>`;
+            return;
+        }
+
+        try {
+            const res = await fetch("/api/admin/dashboard", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ password })
+            });
+            const data = await res.json();
+
+            if (!res.ok) {
+                out.innerHTML = `<p style="color:#dc2626;font-size:0.85rem;">${data.error || "Unauthorized"}</p>`;
+                return;
+            }
+
+            const rows = (data.bookings || []).map(b => {
+                const statusClass = b.status === "Confirmed" ? "status-confirmed" : "status-cancelled";
+                return `<tr>
+                    <td>${b.id}</td>
+                    <td>${b.guest_name}</td>
+                    <td>${b.room_name}</td>
+                    <td>${b.checkin} → ${b.checkout}</td>
+                    <td class="${statusClass}">${b.status}</td>
+                </tr>`;
+            }).join("");
+
+            out.innerHTML = `
+                <p style="font-size:0.85rem;font-weight:bold;margin:8px 0 4px;">
+                    Confirmed Revenue: ₹${data.total_revenue}
+                </p>
+                <table>
+                    <tr><th>ID</th><th>Guest</th><th>Room</th><th>Dates</th><th>Status</th></tr>
+                    ${rows || "<tr><td colspan='5'>No bookings yet</td></tr>"}
+                </table>
+            `;
+        } catch (err) {
+            out.innerHTML = `<p style="color:#dc2626;font-size:0.85rem;">Request failed: ${err.message}</p>`;
+        }
+    }
+</script>
+</body>
+</html>
